@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para ti ❤️</title>
+
+<style>
+
+body{
+margin:0;
+background:black;
+font-family:Arial;
+color:white;
+overflow:hidden;
+width:100vw;
+height:100vh;
+}
+
+/* CANVAS */
+
+#canvas{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+}
+
+/* CARRUSEL */
+
+.carrusel {
+  position: fixed; /* Esto lo ancla a la pantalla, no al contenido */
+  top: 80px;
+  left: 50%;       /* Lo ponemos justo a la mitad de la ventana */
+  transform: translateX(-50%); /* Lo centramos perfecto */
+  width: 420px;    /* Le damos el ancho exacto de tus fotos */
+  height: 520px;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.slide {
+  width: 100%;     /* Ahora toma el ancho de su padre (420px) */
+  height: 100%;
+  border-radius: 10px;
+  object-fit: cover;
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  transition: opacity 1.5s ease;
+}
+
+.slide.active {
+  opacity: 1;
+}
+/* SUBTITULOS */
+
+.subtitulo{
+position:absolute;
+bottom:600px;
+width:100%;
+text-align:center;
+font-size:30px;
+padding:0 20px;
+z-index:10;
+}
+
+.audio{
+position:absolute;
+bottom:500px;
+width:100%;
+display:flex;
+justify-content:center;
+z-index:10;
+}
+
+#overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: black;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+  cursor: pointer;
+}
+
+#overlay button {
+  padding: 15px 30px;
+  font-size: 20px;
+  background: #ff0000;
+  color: white;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(255,0,0,0.5);
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="canvas"></canvas>
+
+<div class="carrusel">
+
+
+<img src="foto1.jpeg" class="slide active">
+<img src="foto2.jpeg" class="slide">
+<img src="foto3.jpeg" class="slide">
+<img src="foto4.jpeg" class="slide">
+<img src="foto5.jpeg" class="slide">
+<img src="foto6.jpeg" class="slide">
+<img src="foto7.jpeg" class="slide">
+<img src="foto8.jpeg" class="slide">
+<img src="foto9.jpeg" class="slide">
+<img src="foto10.jpeg" class="slide">
+<img src="foto11.jpeg" class="slide">
+<img src="foto12.jpeg" class="slide">
+<img src="foto13.jpeg" class="slide">
+<img src="foto14.jpeg" class="slide">
+
+
+</div>
+
+<div class="subtitulo" id="subtitulo"></div>
+
+<div class="audio">
+<audio id="audio" controls autoplay>
+<source src="cancion.mp3" type="audio/mp3">
+</audio>
+
+<div id="overlay" onclick="iniciarTodo()">
+  <button>Hacer clic por los mejores 6 meses ❤️</button>
+</div>
+
+</div>
+
+<script>
+
+/* CANVAS CORAZON */
+
+const canvas=document.getElementById("canvas")
+const ctx=canvas.getContext("2d")
+
+canvas.width=window.innerWidth
+canvas.height=window.innerHeight
+
+let puntos=[]
+
+for(let t=0;t<Math.PI*2;t+=0.05){
+
+let x=16*Math.pow(Math.sin(t),3)
+let y=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t)
+
+puntos.push({
+x:canvas.width/2 + x*15,
+y:canvas.height/2 - y*15
+})
+
+}
+
+let progreso=0
+
+function dibujar(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height)
+
+for(let i=0;i<progreso;i++){
+
+let p=puntos[i]
+
+ctx.fillStyle="rgba(255,0,0,1)"
+ctx.beginPath()
+ctx.arc(p.x,p.y,3,0,Math.PI*2)
+ctx.fill()
+
+}
+
+if(progreso<puntos.length){
+progreso+=2
+}
+
+requestAnimationFrame(dibujar)
+
+}
+
+//dibujar()
+
+/* CARRUSEL */
+
+let index=0
+const slides=document.querySelectorAll(".slide")
+
+function mostrarSlide(){
+
+slides.forEach(s=>s.classList.remove("active"))
+slides[index].classList.add("active")
+
+index++
+
+if(index>=slides.length){
+index=0
+}
+
+}
+
+setInterval(mostrarSlide,5000)
+mostrarSlide()
+
+/* SUBTITULOS CON JAVASCRIPT */
+
+const audio = document.getElementById("audio")
+const subtitulo = document.getElementById("subtitulo")
+
+const subtitulos = [
+
+{tiempo:0.67, texto:"Cuando estamos en una multitud riendo a carcajadas"},
+{tiempo:5.05, texto:"Y nadie sabe por qué"},
+{tiempo:12.51, texto:"Cuando estamos perdidos en un club, emborrachándonos"},
+{tiempo:16.93, texto:"Y me das esa sonrisa"},
+{tiempo:24.52, texto:"Volviendo a casa en la parte trasera de un coche"},
+{tiempo:29.11, texto:"Y tu mano toca la mía"},
+{tiempo:36.49, texto:"Cuando terminamos de hacer el amor"},
+{tiempo:39.50, texto:"Y levantas la vista y me das esos ojos"},
+{tiempo:47.96, texto:"Porque todas las pequeñas cosas que haces"},
+{tiempo:54.01, texto:"Son las que me recuerdan por qué me enamoré de ti"},
+{tiempo:59.98, texto:"Y cuando estamos separados y te extraño"},
+{tiempo:66.06, texto:"Cierro los ojos y todo lo que veo eres tú"},
+{tiempo:71.70, texto:"Y las pequeñas cosas que haces"},
+{tiempo:84.63, texto:"Cuando me llamas por la noche mientras estás fuera"},
+{tiempo:89.21, texto:"Drogando con tus amigos"},
+{tiempo:92.68, texto:"(Drogando con tus amigos)"},
+{tiempo:96.51, texto:'Cada "hola", cada "adiós", cada "te amo" que has dicho'},
+{tiempo:104.98, texto:"(Que has dicho)"},
+{tiempo:108.19, texto:"Porque todas las pequeñas cosas que haces"},
+{tiempo:114.07, texto:"Son las que me recuerdan por qué me enamoré de ti"},
+{tiempo:120.04, texto:"Y cuando estamos separados y te extraño"},
+{tiempo:126.08, texto:"Cierro los ojos y todo lo que veo eres tú"},
+{tiempo:131.80, texto:"Y las pequeñas cosas que haces"},
+{tiempo:156.70, texto:"Cuando terminamos de hacer el amor"},
+{tiempo:159.53, texto:"Y levantas la vista y me das esos ojos"},
+{tiempo:167.88, texto:"Porque todas las pequeñas cosas que haces"},
+{tiempo:174.05, texto:"Son las que me recuerdan por qué me enamoré de ti"},
+{tiempo:180.14, texto:"Y cuando estamos separados y te extraño"},
+{tiempo:186.06, texto:"Cierro los ojos y todo lo que veo eres tú"},
+{tiempo:191.86, texto:"y las pequeñas cosas que haces"},
+{tiempo:203.95, texto:"Todas las pequeñas cosas que haces"},
+{tiempo:210.95, texto:"Te amo mi amor, gracias por tanto."}
+
+]
+
+audio.addEventListener("timeupdate", ()=>{
+
+let tiempo = audio.currentTime
+
+for(let i=0;i<subtitulos.length;i++){
+
+if(tiempo >= subtitulos[i].tiempo){
+
+subtitulo.innerText = subtitulos[i].texto
+
+}
+
+}
+
+})
+
+function iniciarTodo() {
+  const audio = document.getElementById("audio");
+  const overlay = document.getElementById("overlay");
+
+  audio.play().then(() => {
+    overlay.style.display = "none";
+
+    // Esperamos 2 segundos (2000ms) después del clic para iniciar el corazón
+    setTimeout(() => {
+      dibujar(); 
+    }, 2000); 
+
+  }).catch(error => {
+    console.log("Error:", error);
+    overlay.style.display = "none";
+    // Iniciamos el corazón incluso si falla el audio
+    setTimeout(dibujar, 2000); 
+  });
+}
+
+
+</script>
+
+</body>
+</html>
